@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberWolf | Cybersecurity Assessment Portfolio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101827;
+  color: #e9edf5;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.brand {
+  color: #61c5da;
+  letter-spacing: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 32px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #b9c8da;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #1c293b;
+  border: 1px solid #36465a;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h2 {
+  color: white;
+  font-size: 20px;
+}
+
+.card p {
+  color: #bdc9d8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tag {
+  color: #8ce0ed;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button {
+  background: #087e9b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #0a9cbd;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.detail {
+  background: #1c293b;
+  border: 1px solid #36465a;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.detail h3 {
+  color: #8ce0ed;
+  margin-top: 28px;
+}
+
+.detail p,
+.detail li {
+  line-height: 1.7;
+  color: #d3dfeb;
+}
+
+.notice {
+  color: #aabdd0;
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+[hidden] {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<section id="home">
+
+<div class="brand">
+CYBERWOLF ROWAN-MOORE
+</div>
+
+<h1>Cybersecurity Assessment Portfolio</h1>
+
+<p class="subtitle">
+Security Governance • Risk • Compliance • Audit
+</p>
+
+<p class="subtitle">
+Selected independent assessment and practicum
+projects demonstrating control evaluation,
+risk analysis, and cybersecurity documentation.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="tag">COMPLIANCE</div>
+<h2>PCI DSS Assessment</h2>
+<p>
+Review of payment security requirements,
+supporting evidence, and compliance gaps.
+</p>
+<button onclick="showProject('pci')">
+View Case Study →
+</button>
+</div>
+
+<div class="card">
+<div class="tag">AUDIT</div>
+<h2>SOC 2 Control Review</h2>
+<p>
+Evaluation of control descriptions,
+audit documentation, and supporting evidence.
+</p>
+<button onclick="showProject('soc')">
+View Case Study →
+</button>
+</div>
+
+<div class="card">
+<div class="tag">SECURITY CONFIGURATION</div>
+<h2>Windows Security Assessment</h2>
+<p>
+Review of Windows password policies,
+account-lockout settings, and configurations.
+</p>
+<button onclick="showProject('windows')">
+View Case Study →
+</button>
+</div>
+
+<div class="card">
+<div class="tag">GOVERNANCE</div>
+<h2>Security Policy Assessment</h2>
+<p>
+Evaluation of security policies,
+control expectations, and documentation gaps.
+</p>
+<button onclick="showProject('policy')">
+View Case Study →
+</button>
+</div>
+
+</div>
+</section>
+
+<section id="detail" class="detail" hidden>
+
+<button onclick="goBack()">
+← All Projects
+</button>
+
+<p class="tag" id="projectType"></p>
+
+<h1 id="projectTitle"></h1>
+
+<p>
+<strong>Project Type:</strong>
+Independent / Practicum Assessment
+</p>
+
+<h3>Project Overview</h3>
+<p id="overview"></p>
+
+<h3>Assessment Objective</h3>
+<p id="objective"></p>
+
+<h3>Assessment Methodology</h3>
+<ol id="methodology"></ol>
+
+<h3>Evidence Reviewed</h3>
+<p id="evidence"></p>
+
+<h3>Findings & Recommendations</h3>
+
+<p>
+This section will contain actual sanitized
+assessment findings, risk observations,
+and remediation recommendations.
+</p>
+
+<h3>Project Deliverables</h3>
+
+<p>
+Supporting documentation may include
+assessment worksheets, findings matrices,
+sanitized screenshots, and report excerpts.
+</p>
+
+<p class="notice">
+Illustrative case study layout.
+Project findings and evidence must be verified
+before publication.
+</p>
+
+</section>
+
+<p class="notice">
+CyberWolf Rowan-Moore Security Consulting |
+Cybersecurity Assessment Portfolio
+</p>
+
+</main>
+
+<script>
+
+const projects = {
+
+pci: {
+type: "COMPLIANCE",
+title: "PCI DSS Compliance Assessment",
+overview:
+"An independent review of selected payment-card security requirements and supporting documentation.",
+objective:
+"Evaluate whether available evidence supports the applicable PCI DSS control requirements.",
+steps: [
+"Identify the assessment scope.",
+"Review applicable PCI DSS requirements.",
+"Examine available control documentation.",
+"Record observations and potential gaps.",
+"Prepare assessment findings and recommendations."
+],
+evidence:
+"Assessment worksheets, control documentation, evidence references, and sanitized reporting materials."
+},
+
+soc: {
+type: "AUDIT",
+title: "SOC 2 Control Review",
+overview:
+"An independent review of SOC 2 control descriptions and audit materials.",
+objective:
+"Evaluate the completeness and consistency of selected control documentation and supporting evidence.",
+steps: [
+"Identify the controls under review.",
+"Examine control descriptions.",
+"Review available supporting evidence.",
+"Document missing or inconsistent information.",
+"Prepare observations and recommendations."
+],
+evidence:
+"Sample audit documentation, control descriptions, review worksheets, and findings summaries."
+},
+
+windows: {
+type: "SECURITY CONFIGURATION",
+title: "Windows Security Configuration Assessment",
+overview:
+"A practicum assessment of Windows security settings using PowerShell-generated configuration information.",
+objective:
+"Evaluate password and account-lockout configurations against selected security requirements.",
+steps: [
+"Review PowerShell-generated configuration output.",
+"Identify password policy settings.",
+"Examine account-lockout configurations.",
+"Compare observed settings with selected requirements.",
+"Document findings and remediation recommendations."
+],
+evidence:
+"Sanitized PowerShell output, configuration review worksheets, and assessment documentation."
+},
+
+policy: {
+type: "GOVERNANCE",
+title: "Security Policy Assessment",
+overview:
+"An independent review of security policy documentation and control expectations.",
+objective:
+"Identify potential gaps, omissions, and inconsistencies in selected security policies.",
+steps: [
+"Define the policy review criteria.",
+"Review the available security policies.",
+"Compare policy content with selected requirements.",
+"Document omissions and inconsistencies.",
+"Recommend improvements and priorities."
+],
+evidence:
+"Policy review checklists, control mappings, gap analyses, and assessment summaries."
+}
+
+};
+
+function showProject(name) {
+
+const project = projects[name];
+
+if (!project) return;
+
+document.getElementById("projectType")
+.textContent = project.type;
+
+document.getElementById("projectTitle")
+.textContent = project.title;
+
+document.getElementById("overview")
+.textContent = project.overview;
+
+document.getElementById("objective")
+.textContent = project.objective;
+
+document.getElementById("evidence")
+.textContent = project.evidence;
+
+const list = document.getElementById("methodology");
+
+list.innerHTML = "";
+
+project.steps.forEach(step => {
+const item = document.createElement("li");
+item.textContent = step;
+list.appendChild(item);
+});
+
+document.getElementById("home").hidden = true;
+document.getElementById("detail").hidden = false;
+
+window.scrollTo(0, 0);
+
+}
+
+function goBack() {
+
+document.getElementById("detail").hidden = true;
+document.getElementById("home").hidden = false;
+
+window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
